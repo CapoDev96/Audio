@@ -4,6 +4,8 @@
 
 A desktop app for Windows (and macOS / Linux from source). 142 languages and variants, female or male voice, and a spectrum that shows the sound. The interface itself is available in 10 languages.
 
+> **An educational project.** audio was made for learning purposes: to practise a language by hearing how a text is pronounced and following it word by word.
+
 ![The audio app](docs/screenshot-main.png)
 
 ## What it does
