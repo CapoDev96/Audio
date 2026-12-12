@@ -1,0 +1,33 @@
+# Builds the Windows app when a version tag is pushed (git tag v1.0.0 && git push origin v1.0.0)
+# and uploads Audio-windows.zip to the Release (the installer downloads
+# .../releases/latest/download/Audio-windows.zip).
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt pyinstaller
+      - name: Build
+        shell: bash
+        run: |
+          python -m PyInstaller --noconfirm --onedir --windowed --name Audio \
+            --icon "ui/icone.ico" --add-data "ui;ui" audio.py
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive dist/Audio dist/Audio-windows.zip
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: dist/Audio-windows.zip
+          generate_release_notes: true
