@@ -1,0 +1,996 @@
+[
+{
+"nom": "afrikaans",
+"code": "af-ZA",
+"femme": "af-ZA-AdriNeural",
+"homme": "af-ZA-WillemNeural",
+"cherche": "afrikaans af-za afrikaans (south africa)"
+},
+{
+"nom": "albanais",
+"code": "sq-AL",
+"femme": "sq-AL-AnilaNeural",
+"homme": "sq-AL-IlirNeural",
+"cherche": "albanais sq-al albanian (albania)"
+},
+{
+"nom": "allemand (allemagne)",
+"code": "de-DE",
+"femme": "de-DE-TanjaNeural",
+"homme": "de-DE-ChristophNeural",
+"cherche": "allemand (allemagne) de-de german (germany)"
+},
+{
+"nom": "allemand (autriche)",
+"code": "de-AT",
+"femme": "de-AT-IngridNeural",
+"homme": "de-AT-JonasNeural",
+"cherche": "allemand (autriche) de-at german (austria)"
+},
+{
+"nom": "allemand (suisse)",
+"code": "de-CH",
+"femme": "de-CH-LeniNeural",
+"homme": "de-CH-JanNeural",
+"cherche": "allemand (suisse) de-ch german (switzerland)"
+},
+{
+"nom": "amharique",
+"code": "am-ET",
+"femme": "am-ET-MekdesNeural",
+"homme": "am-ET-AmehaNeural",
+"cherche": "amharique am-et amharic (ethiopia)"
+},
+{
+"nom": "anglais (afrique du sud)",
+"code": "en-ZA",
+"femme": "en-ZA-LeahNeural",
+"homme": "en-ZA-LukeNeural",
+"cherche": "anglais (afrique du sud) en-za english (south africa)"
+},
+{
+"nom": "anglais (australie)",
+"code": "en-AU",
+"femme": "en-AU-NatashaNeural",
+"homme": "en-AU-WilliamMultilingualNeural",
+"cherche": "anglais (australie) en-au english (australia)"
+},
+{
+"nom": "anglais (canada)",
+"code": "en-CA",
+"femme": "en-CA-ClaraNeural",
+"homme": "en-CA-LiamNeural",
+"cherche": "anglais (canada) en-ca english (canada)"
+},
+{
+"nom": "anglais (états-unis)",
+"code": "en-US",
+"femme": "en-US-AvaNeural",
+"homme": "en-US-AndrewNeural",
+"cherche": "anglais (etats-unis) en-us english (united states)"
+},
+{
+"nom": "anglais (hong kong)",
+"code": "en-HK",
+"femme": "en-HK-YanNeural",
+"homme": "en-HK-SamNeural",
+"cherche": "anglais (hong kong) en-hk english (hong kong sar)"
+},
+{
+"nom": "anglais (inde)",
+"code": "en-IN",
+"femme": "en-IN-NeerjaExpressiveNeural",
+"homme": "en-IN-PrabhatNeural",
+"cherche": "anglais (inde) en-in english (india) (preview)"
+},
+{
+"nom": "anglais (irlande)",
+"code": "en-IE",
+"femme": "en-IE-EmilyNeural",
+"homme": "en-IE-ConnorNeural",
+"cherche": "anglais (irlande) en-ie english (ireland)"
+},
+{
+"nom": "anglais (kenya)",
+"code": "en-KE",
+"femme": "en-KE-AsiliaNeural",
+"homme": "en-KE-ChilembaNeural",
+"cherche": "anglais (kenya) en-ke english (kenya)"
+},
+{
+"nom": "anglais (nigeria)",
+"code": "en-NG",
+"femme": "en-NG-EzinneNeural",
+"homme": "en-NG-AbeoNeural",
+"cherche": "anglais (nigeria) en-ng english (nigeria)"
+},
+{
+"nom": "anglais (nouvelle-zélande)",
+"code": "en-NZ",
+"femme": "en-NZ-MollyNeural",
+"homme": "en-NZ-MitchellNeural",
+"cherche": "anglais (nouvelle-zelande) en-nz english (new zealand)"
+},
+{
+"nom": "anglais (philippines)",
+"code": "en-PH",
+"femme": "en-PH-RosaNeural",
+"homme": "en-PH-JamesNeural",
+"cherche": "anglais (philippines) en-ph english (philippines)"
+},
+{
+"nom": "anglais (royaume-uni)",
+"code": "en-GB",
+"femme": "en-GB-LibbyNeural",
+"homme": "en-GB-RyanNeural",
+"cherche": "anglais (royaume-uni) en-gb english (united kingdom)"
+},
+{
+"nom": "anglais (singapour)",
+"code": "en-SG",
+"femme": "en-SG-LunaNeural",
+"homme": "en-SG-WayneNeural",
+"cherche": "anglais (singapour) en-sg english (singapore)"
+},
+{
+"nom": "anglais (tanzanie)",
+"code": "en-TZ",
+"femme": "en-TZ-ImaniNeural",
+"homme": "en-TZ-ElimuNeural",
+"cherche": "anglais (tanzanie) en-tz english (tanzania)"
+},
+{
+"nom": "arabe (algérie)",
+"code": "ar-DZ",
+"femme": "ar-DZ-AminaNeural",
+"homme": "ar-DZ-IsmaelNeural",
+"cherche": "arabe (algerie) ar-dz arabic (algeria)"
+},
+{
+"nom": "arabe (arabie saoudite)",
+"code": "ar-SA",
+"femme": "ar-SA-ZariyahNeural",
+"homme": "ar-SA-HamedNeural",
+"cherche": "arabe (arabie saoudite) ar-sa arabic (saudi arabia)"
+},
+{
+"nom": "arabe (bahreïn)",
+"code": "ar-BH",
+"femme": "ar-BH-LailaNeural",
+"homme": "ar-BH-AliNeural",
+"cherche": "arabe (bahrein) ar-bh arabic (bahrain)"
+},
+{
+"nom": "arabe (égypte)",
+"code": "ar-EG",
+"femme": "ar-EG-SalmaNeural",
+"homme": "ar-EG-ShakirNeural",
+"cherche": "arabe (egypte) ar-eg arabic (egypt)"
+},
+{
+"nom": "arabe (émirats arabes unis)",
+"code": "ar-AE",
+"femme": "ar-AE-FatimaNeural",
+"homme": "ar-AE-HamdanNeural",
+"cherche": "arabe (emirats arabes unis) ar-ae arabic (united arab emirates)"
+},
+{
+"nom": "arabe (irak)",
+"code": "ar-IQ",
+"femme": "ar-IQ-RanaNeural",
+"homme": "ar-IQ-BasselNeural",
+"cherche": "arabe (irak) ar-iq arabic (iraq)"
+},
+{
+"nom": "arabe (jordanie)",
+"code": "ar-JO",
+"femme": "ar-JO-SanaNeural",
+"homme": "ar-JO-TaimNeural",
+"cherche": "arabe (jordanie) ar-jo arabic (jordan)"
+},
+{
+"nom": "arabe (koweït)",
+"code": "ar-KW",
+"femme": "ar-KW-NouraNeural",
+"homme": "ar-KW-FahedNeural",
+"cherche": "arabe (koweit) ar-kw arabic (kuwait)"
+},
+{
+"nom": "arabe (liban)",
+"code": "ar-LB",
+"femme": "ar-LB-LaylaNeural",
+"homme": "ar-LB-RamiNeural",
+"cherche": "arabe (liban) ar-lb arabic (lebanon)"
+},
+{
+"nom": "arabe (libye)",
+"code": "ar-LY",
+"femme": "ar-LY-ImanNeural",
+"homme": "ar-LY-OmarNeural",
+"cherche": "arabe (libye) ar-ly arabic (libya)"
+},
+{
+"nom": "arabe (maroc)",
+"code": "ar-MA",
+"femme": "ar-MA-MounaNeural",
+"homme": "ar-MA-JamalNeural",
+"cherche": "arabe (maroc) ar-ma arabic (morocco)"
+},
+{
+"nom": "arabe (oman)",
+"code": "ar-OM",
+"femme": "ar-OM-AyshaNeural",
+"homme": "ar-OM-AbdullahNeural",
+"cherche": "arabe (oman) ar-om arabic (oman)"
+},
+{
+"nom": "arabe (qatar)",
+"code": "ar-QA",
+"femme": "ar-QA-AmalNeural",
+"homme": "ar-QA-MoazNeural",
+"cherche": "arabe (qatar) ar-qa arabic (qatar)"
+},
+{
+"nom": "arabe (syrie)",
+"code": "ar-SY",
+"femme": "ar-SY-AmanyNeural",
+"homme": "ar-SY-LaithNeural",
+"cherche": "arabe (syrie) ar-sy arabic (syria)"
+},
+{
+"nom": "arabe (tunisie)",
+"code": "ar-TN",
+"femme": "ar-TN-ReemNeural",
+"homme": "ar-TN-HediNeural",
+"cherche": "arabe (tunisie) ar-tn arabic (tunisia)"
+},
+{
+"nom": "arabe (yémen)",
+"code": "ar-YE",
+"femme": "ar-YE-MaryamNeural",
+"homme": "ar-YE-SalehNeural",
+"cherche": "arabe (yemen) ar-ye arabic (yemen)"
+},
+{
+"nom": "azerbaïdjanais",
+"code": "az-AZ",
+"femme": "az-AZ-BanuNeural",
+"homme": "az-AZ-BabekNeural",
+"cherche": "azerbaidjanais az-az azerbaijani (azerbaijan)"
+},
+{
+"nom": "bengali (bangladesh)",
+"code": "bn-BD",
+"femme": "bn-BD-NabanitaNeural",
+"homme": "bn-BD-PradeepNeural",
+"cherche": "bengali (bangladesh) bn-bd bangla (bangladesh)"
+},
+{
+"nom": "bengali (inde)",
+"code": "bn-IN",
+"femme": "bn-IN-TanishaaNeural",
+"homme": "bn-IN-BashkarNeural",
+"cherche": "bengali (inde) bn-in bangla (india)"
+},
+{
+"nom": "birman",
+"code": "my-MM",
+"femme": "my-MM-NilarNeural",
+"homme": "my-MM-ThihaNeural",
+"cherche": "birman my-mm burmese (myanmar)"
+},
+{
+"nom": "bosnien",
+"code": "bs-BA",
+"femme": "bs-BA-VesnaNeural",
+"homme": "bs-BA-GoranNeural",
+"cherche": "bosnien bs-ba bosnian (bosnia and herzegovina)"
+},
+{
+"nom": "bulgare",
+"code": "bg-BG",
+"femme": "bg-BG-KalinaNeural",
+"homme": "bg-BG-BorislavNeural",
+"cherche": "bulgare bg-bg bulgarian (bulgaria)"
+},
+{
+"nom": "catalan",
+"code": "ca-ES",
+"femme": "ca-ES-JoanaNeural",
+"homme": "ca-ES-EnricNeural",
+"cherche": "catalan ca-es catalan"
+},
+{
+"nom": "chinois (chine)",
+"code": "zh-CN",
+"femme": "zh-CN-XiaoxiaoNeural",
+"homme": "zh-CN-YunjianNeural",
+"cherche": "chinois (chine) zh-cn chinese (mainland)"
+},
+{
+"nom": "chinois (dialecte du liaoning)",
+"code": "zh-CN-liaoning",
+"femme": "zh-CN-liaoning-XiaobeiNeural",
+"homme": null,
+"cherche": "chinois (dialecte du liaoning) zh-cn-liaoning chinese (northeastern mandarin)"
+},
+{
+"nom": "chinois (dialecte du shaanxi)",
+"code": "zh-CN-shaanxi",
+"femme": "zh-CN-shaanxi-XiaoniNeural",
+"homme": null,
+"cherche": "chinois (dialecte du shaanxi) zh-cn-shaanxi chinese (zhongyuan mandarin shaanxi)"
+},
+{
+"nom": "chinois (taïwan)",
+"code": "zh-TW",
+"femme": "zh-TW-HsiaoChenNeural",
+"homme": "zh-TW-YunJheNeural",
+"cherche": "chinois (taiwan) zh-tw chinese (taiwan)"
+},
+{
+"nom": "chinois cantonais (hong kong)",
+"code": "zh-HK",
+"femme": "zh-HK-HiuGaaiNeural",
+"homme": "zh-HK-WanLungNeural",
+"cherche": "chinois cantonais (hong kong) zh-hk chinese (cantonese traditional)"
+},
+{
+"nom": "cingalais",
+"code": "si-LK",
+"femme": "si-LK-ThiliniNeural",
+"homme": "si-LK-SameeraNeural",
+"cherche": "cingalais si-lk sinhala (sri lanka)"
+},
+{
+"nom": "coréen",
+"code": "ko-KR",
+"femme": "ko-KR-SunHiNeural",
+"homme": "ko-KR-InJoonNeural",
+"cherche": "coreen ko-kr korean (korea)"
+},
+{
+"nom": "croate",
+"code": "hr-HR",
+"femme": "hr-HR-GabrijelaNeural",
+"homme": "hr-HR-SreckoNeural",
+"cherche": "croate hr-hr croatian (croatia)"
+},
+{
+"nom": "danois",
+"code": "da-DK",
+"femme": "da-DK-ChristelNeural",
+"homme": "da-DK-JeppeNeural",
+"cherche": "danois da-dk danish (denmark)"
+},
+{
+"nom": "espagnol (argentine)",
+"code": "es-AR",
+"femme": "es-AR-ElenaNeural",
+"homme": "es-AR-TomasNeural",
+"cherche": "espagnol (argentine) es-ar spanish (argentina)"
+},
+{
+"nom": "espagnol (bolivie)",
+"code": "es-BO",
+"femme": "es-BO-SofiaNeural",
+"homme": "es-BO-MarceloNeural",
+"cherche": "espagnol (bolivie) es-bo spanish (bolivia)"
+},
+{
+"nom": "espagnol (chili)",
+"code": "es-CL",
+"femme": "es-CL-CatalinaNeural",
+"homme": "es-CL-LorenzoNeural",
+"cherche": "espagnol (chili) es-cl spanish (chile)"
+},
+{
+"nom": "espagnol (colombie)",
+"code": "es-CO",
+"femme": "es-CO-SalomeNeural",
+"homme": "es-CO-GonzaloNeural",
+"cherche": "espagnol (colombie) es-co spanish (colombia)"
+},
+{
+"nom": "espagnol (costa rica)",
+"code": "es-CR",
+"femme": "es-CR-MariaNeural",
+"homme": "es-CR-JuanNeural",
+"cherche": "espagnol (costa rica) es-cr spanish (costa rica)"
+},
+{
+"nom": "espagnol (cuba)",
+"code": "es-CU",
+"femme": "es-CU-BelkysNeural",
+"homme": "es-CU-ManuelNeural",
+"cherche": "espagnol (cuba) es-cu spanish (cuba)"
+},
+{
+"nom": "espagnol (équateur)",
+"code": "es-EC",
+"femme": "es-EC-AndreaNeural",
+"homme": "es-EC-LuisNeural",
+"cherche": "espagnol (equateur) es-ec spanish (ecuador)"
+},
+{
+"nom": "espagnol (espagne)",
+"code": "es-ES",
+"femme": "es-ES-XimenaNeural",
+"homme": "es-ES-AlvaroNeural",
+"cherche": "espagnol (espagne) es-es spanish (colombia)"
+},
+{
+"nom": "espagnol (états-unis)",
+"code": "es-US",
+"femme": "es-US-PalomaNeural",
+"homme": "es-US-AlonsoNeural",
+"cherche": "espagnol (etats-unis) es-us spanish (united states)"
+},
+{
+"nom": "espagnol (guatemala)",
+"code": "es-GT",
+"femme": "es-GT-MartaNeural",
+"homme": "es-GT-AndresNeural",
+"cherche": "espagnol (guatemala) es-gt spanish (guatemala)"
+},
+{
+"nom": "espagnol (guinée équatoriale)",
+"code": "es-GQ",
+"femme": "es-GQ-TeresaNeural",
+"homme": "es-GQ-JavierNeural",
+"cherche": "espagnol (guinee equatoriale) es-gq spanish (equatorial guinea)"
+},
+{
+"nom": "espagnol (honduras)",
+"code": "es-HN",
+"femme": "es-HN-KarlaNeural",
+"homme": "es-HN-CarlosNeural",
+"cherche": "espagnol (honduras) es-hn spanish (honduras)"
+},
+{
+"nom": "espagnol (mexique)",
+"code": "es-MX",
+"femme": "es-MX-DaliaNeural",
+"homme": "es-MX-JorgeNeural",
+"cherche": "espagnol (mexique) es-mx spanish (mexico)"
+},
+{
+"nom": "espagnol (nicaragua)",
+"code": "es-NI",
+"femme": "es-NI-YolandaNeural",
+"homme": "es-NI-FedericoNeural",
+"cherche": "espagnol (nicaragua) es-ni spanish (nicaragua)"
+},
+{
+"nom": "espagnol (panama)",
+"code": "es-PA",
+"femme": "es-PA-MargaritaNeural",
+"homme": "es-PA-RobertoNeural",
+"cherche": "espagnol (panama) es-pa spanish (panama)"
+},
+{
+"nom": "espagnol (paraguay)",
+"code": "es-PY",
+"femme": "es-PY-TaniaNeural",
+"homme": "es-PY-MarioNeural",
+"cherche": "espagnol (paraguay) es-py spanish (paraguay)"
+},
+{
+"nom": "espagnol (pérou)",
+"code": "es-PE",
+"femme": "es-PE-CamilaNeural",
+"homme": "es-PE-AlexNeural",
+"cherche": "espagnol (perou) es-pe spanish (peru)"
+},
+{
+"nom": "espagnol (porto rico)",
+"code": "es-PR",
+"femme": "es-PR-KarinaNeural",
+"homme": "es-PR-VictorNeural",
+"cherche": "espagnol (porto rico) es-pr spanish (puerto rico)"
+},
+{
+"nom": "espagnol (république dominicaine)",
+"code": "es-DO",
+"femme": "es-DO-RamonaNeural",
+"homme": "es-DO-EmilioNeural",
+"cherche": "espagnol (republique dominicaine) es-do spanish (dominican republic)"
+},
+{
+"nom": "espagnol (salvador)",
+"code": "es-SV",
+"femme": "es-SV-LorenaNeural",
+"homme": "es-SV-RodrigoNeural",
+"cherche": "espagnol (salvador) es-sv spanish (el salvador)"
+},
+{
+"nom": "espagnol (uruguay)",
+"code": "es-UY",
+"femme": "es-UY-ValentinaNeural",
+"homme": "es-UY-MateoNeural",
+"cherche": "espagnol (uruguay) es-uy spanish (uruguay)"
+},
+{
+"nom": "espagnol (venezuela)",
+"code": "es-VE",
+"femme": "es-VE-PaolaNeural",
+"homme": "es-VE-SebastianNeural",
+"cherche": "espagnol (venezuela) es-ve spanish (venezuela)"
+},
+{
+"nom": "estonien",
+"code": "et-EE",
+"femme": "et-EE-AnuNeural",
+"homme": "et-EE-KertNeural",
+"cherche": "estonien et-ee estonian (estonia)"
+},
+{
+"nom": "filipino",
+"code": "fil-PH",
+"femme": "fil-PH-BlessicaNeural",
+"homme": "fil-PH-AngeloNeural",
+"cherche": "filipino fil-ph filipino (philippines)"
+},
+{
+"nom": "finnois",
+"code": "fi-FI",
+"femme": "fi-FI-NooraNeural",
+"homme": "fi-FI-HarriNeural",
+"cherche": "finnois fi-fi finnish (finland)"
+},
+{
+"nom": "français (belgique)",
+"code": "fr-BE",
+"femme": "fr-BE-CharlineNeural",
+"homme": "fr-BE-GerardNeural",
+"cherche": "francais (belgique) fr-be french (belgium)"
+},
+{
+"nom": "français (canada)",
+"code": "fr-CA",
+"femme": "fr-CA-SylvieNeural",
+"homme": "fr-CA-ThierryNeural",
+"cherche": "francais (canada) fr-ca french (canada)"
+},
+{
+"nom": "français (france)",
+"code": "fr-FR",
+"femme": "fr-FR-YvetteNeural",
+"homme": "fr-FR-YvesNeural",
+"cherche": "francais (france) fr-fr french (france)"
+},
+{
+"nom": "français (suisse)",
+"code": "fr-CH",
+"femme": "fr-CH-ArianeNeural",
+"homme": "fr-CH-FabriceNeural",
+"cherche": "francais (suisse) fr-ch french (switzerland)"
+},
+{
+"nom": "galicien",
+"code": "gl-ES",
+"femme": "gl-ES-SabelaNeural",
+"homme": "gl-ES-RoiNeural",
+"cherche": "galicien gl-es galician"
+},
+{
+"nom": "gallois",
+"code": "cy-GB",
+"femme": "cy-GB-NiaNeural",
+"homme": "cy-GB-AledNeural",
+"cherche": "gallois cy-gb welsh (united kingdom)"
+},
+{
+"nom": "géorgien",
+"code": "ka-GE",
+"femme": "ka-GE-EkaNeural",
+"homme": "ka-GE-GiorgiNeural",
+"cherche": "georgien ka-ge georgian (georgia)"
+},
+{
+"nom": "grec",
+"code": "el-GR",
+"femme": "el-GR-AthinaNeural",
+"homme": "el-GR-NestorasNeural",
+"cherche": "grec el-gr greek (greece)"
+},
+{
+"nom": "gujarati",
+"code": "gu-IN",
+"femme": "gu-IN-DhwaniNeural",
+"homme": "gu-IN-NiranjanNeural",
+"cherche": "gujarati gu-in gujarati (india)"
+},
+{
+"nom": "hébreu",
+"code": "he-IL",
+"femme": "he-IL-HilaNeural",
+"homme": "he-IL-AvriNeural",
+"cherche": "hebreu he-il hebrew (israel)"
+},
+{
+"nom": "hindi",
+"code": "hi-IN",
+"femme": "hi-IN-SwaraNeural",
+"homme": "hi-IN-MadhurNeural",
+"cherche": "hindi hi-in hindi (india)"
+},
+{
+"nom": "hongrois",
+"code": "hu-HU",
+"femme": "hu-HU-NoemiNeural",
+"homme": "hu-HU-TamasNeural",
+"cherche": "hongrois hu-hu hungarian (hungary)"
+},
+{
+"nom": "indonésien",
+"code": "id-ID",
+"femme": "id-ID-GadisNeural",
+"homme": "id-ID-ArdiNeural",
+"cherche": "indonesien id-id indonesian (indonesia)"
+},
+{
+"nom": "inuktitut (alphabet latin)",
+"code": "iu-Latn-CA",
+"femme": "iu-Latn-CA-SiqiniqNeural",
+"homme": "iu-Latn-CA-TaqqiqNeural",
+"cherche": "inuktitut (alphabet latin) iu-latn-ca inuktitut (latin, canada)"
+},
+{
+"nom": "inuktitut (syllabaire)",
+"code": "iu-Cans-CA",
+"femme": "iu-Cans-CA-SiqiniqNeural",
+"homme": "iu-Cans-CA-TaqqiqNeural",
+"cherche": "inuktitut (syllabaire) iu-cans-ca inuktitut (syllabics, canada)"
+},
+{
+"nom": "irlandais",
+"code": "ga-IE",
+"femme": "ga-IE-OrlaNeural",
+"homme": "ga-IE-ColmNeural",
+"cherche": "irlandais ga-ie irish (ireland)"
+},
+{
+"nom": "islandais",
+"code": "is-IS",
+"femme": "is-IS-GudrunNeural",
+"homme": "is-IS-GunnarNeural",
+"cherche": "islandais is-is icelandic (iceland)"
+},
+{
+"nom": "italien",
+"code": "it-IT",
+"femme": "it-IT-ElsaNeural",
+"homme": "it-IT-DiegoNeural",
+"cherche": "italien it-it italian (italy)"
+},
+{
+"nom": "japonais",
+"code": "ja-JP",
+"femme": "ja-JP-NanamiNeural",
+"homme": "ja-JP-KeitaNeural",
+"cherche": "japonais ja-jp japanese (japan)"
+},
+{
+"nom": "javanais",
+"code": "jv-ID",
+"femme": "jv-ID-SitiNeural",
+"homme": "jv-ID-DimasNeural",
+"cherche": "javanais jv-id javanese (indonesia)"
+},
+{
+"nom": "kannada",
+"code": "kn-IN",
+"femme": "kn-IN-SapnaNeural",
+"homme": "kn-IN-GaganNeural",
+"cherche": "kannada kn-in kannada (india)"
+},
+{
+"nom": "kazakh",
+"code": "kk-KZ",
+"femme": "kk-KZ-AigulNeural",
+"homme": "kk-KZ-DauletNeural",
+"cherche": "kazakh kk-kz kazakh (kazakhstan)"
+},
+{
+"nom": "khmer",
+"code": "km-KH",
+"femme": "km-KH-SreymomNeural",
+"homme": "km-KH-PisethNeural",
+"cherche": "khmer km-kh khmer (cambodia)"
+},
+{
+"nom": "lao",
+"code": "lo-LA",
+"femme": "lo-LA-KeomanyNeural",
+"homme": "lo-LA-ChanthavongNeural",
+"cherche": "lao lo-la lao (laos)"
+},
+{
+"nom": "letton",
+"code": "lv-LV",
+"femme": "lv-LV-EveritaNeural",
+"homme": "lv-LV-NilsNeural",
+"cherche": "letton lv-lv latvian (latvia)"
+},
+{
+"nom": "lituanien",
+"code": "lt-LT",
+"femme": "lt-LT-OnaNeural",
+"homme": "lt-LT-LeonasNeural",
+"cherche": "lituanien lt-lt lithuanian (lithuania)"
+},
+{
+"nom": "macédonien",
+"code": "mk-MK",
+"femme": "mk-MK-MarijaNeural",
+"homme": "mk-MK-AleksandarNeural",
+"cherche": "macedonien mk-mk macedonian (north macedonia)"
+},
+{
+"nom": "malais",
+"code": "ms-MY",
+"femme": "ms-MY-YasminNeural",
+"homme": "ms-MY-OsmanNeural",
+"cherche": "malais ms-my malay (malaysia)"
+},
+{
+"nom": "malayalam",
+"code": "ml-IN",
+"femme": "ml-IN-SobhanaNeural",
+"homme": "ml-IN-MidhunNeural",
+"cherche": "malayalam ml-in malayalam (india)"
+},
+{
+"nom": "maltais",
+"code": "mt-MT",
+"femme": "mt-MT-GraceNeural",
+"homme": "mt-MT-JosephNeural",
+"cherche": "maltais mt-mt maltese (malta)"
+},
+{
+"nom": "marathi",
+"code": "mr-IN",
+"femme": "mr-IN-AarohiNeural",
+"homme": "mr-IN-ManoharNeural",
+"cherche": "marathi mr-in marathi (india)"
+},
+{
+"nom": "mongol",
+"code": "mn-MN",
+"femme": "mn-MN-YesuiNeural",
+"homme": "mn-MN-BataaNeural",
+"cherche": "mongol mn-mn mongolian (mongolia)"
+},
+{
+"nom": "néerlandais (belgique)",
+"code": "nl-BE",
+"femme": "nl-BE-DenaNeural",
+"homme": "nl-BE-ArnaudNeural",
+"cherche": "neerlandais (belgique) nl-be dutch (belgium)"
+},
+{
+"nom": "néerlandais (pays-bas)",
+"code": "nl-NL",
+"femme": "nl-NL-ColetteNeural",
+"homme": "nl-NL-MaartenNeural",
+"cherche": "neerlandais (pays-bas) nl-nl dutch (netherlands)"
+},
+{
+"nom": "népalais",
+"code": "ne-NP",
+"femme": "ne-NP-HemkalaNeural",
+"homme": "ne-NP-SagarNeural",
+"cherche": "nepalais ne-np nepali (nepal)"
+},
+{
+"nom": "norvégien",
+"code": "nb-NO",
+"femme": "nb-NO-PernilleNeural",
+"homme": "nb-NO-FinnNeural",
+"cherche": "norvegien nb-no norwegian (bokmal norway)"
+},
+{
+"nom": "ourdou (inde)",
+"code": "ur-IN",
+"femme": "ur-IN-GulNeural",
+"homme": "ur-IN-SalmanNeural",
+"cherche": "ourdou (inde) ur-in urdu (india)"
+},
+{
+"nom": "ourdou (pakistan)",
+"code": "ur-PK",
+"femme": "ur-PK-UzmaNeural",
+"homme": "ur-PK-AsadNeural",
+"cherche": "ourdou (pakistan) ur-pk urdu (pakistan)"
+},
+{
+"nom": "ouzbek",
+"code": "uz-UZ",
+"femme": "uz-UZ-MadinaNeural",
+"homme": "uz-UZ-SardorNeural",
+"cherche": "ouzbek uz-uz uzbek (uzbekistan)"
+},
+{
+"nom": "pachto",
+"code": "ps-AF",
+"femme": "ps-AF-LatifaNeural",
+"homme": "ps-AF-GulNawazNeural",
+"cherche": "pachto ps-af pashto (afghanistan)"
+},
+{
+"nom": "persan",
+"code": "fa-IR",
+"femme": "fa-IR-DilaraNeural",
+"homme": "fa-IR-FaridNeural",
+"cherche": "persan fa-ir persian (iran)"
+},
+{
+"nom": "polonais",
+"code": "pl-PL",
+"femme": "pl-PL-ZofiaNeural",
+"homme": "pl-PL-MarekNeural",
+"cherche": "polonais pl-pl polish (poland)"
+},
+{
+"nom": "portugais (brésil)",
+"code": "pt-BR",
+"femme": "pt-BR-FranciscaNeural",
+"homme": "pt-BR-AntonioNeural",
+"cherche": "portugais (bresil) pt-br portuguese (brazil)"
+},
+{
+"nom": "portugais (portugal)",
+"code": "pt-PT",
+"femme": "pt-PT-RaquelNeural",
+"homme": "pt-PT-DuarteNeural",
+"cherche": "portugais (portugal) pt-pt portuguese (portugal)"
+},
+{
+"nom": "roumain",
+"code": "ro-RO",
+"femme": "ro-RO-AlinaNeural",
+"homme": "ro-RO-EmilNeural",
+"cherche": "roumain ro-ro romanian (romania)"
+},
+{
+"nom": "russe",
+"code": "ru-RU",
+"femme": "ru-RU-SvetlanaNeural",
+"homme": "ru-RU-DmitryNeural",
+"cherche": "russe ru-ru russian (russia)"
+},
+{
+"nom": "serbe",
+"code": "sr-RS",
+"femme": "sr-RS-SophieNeural",
+"homme": "sr-RS-NicholasNeural",
+"cherche": "serbe sr-rs serbian (serbia)"
+},
+{
+"nom": "slovaque",
+"code": "sk-SK",
+"femme": "sk-SK-ViktoriaNeural",
+"homme": "sk-SK-LukasNeural",
+"cherche": "slovaque sk-sk slovak (slovakia)"
+},
+{
+"nom": "slovène",
+"code": "sl-SI",
+"femme": "sl-SI-PetraNeural",
+"homme": "sl-SI-RokNeural",
+"cherche": "slovene sl-si slovenian (slovenia)"
+},
+{
+"nom": "somali",
+"code": "so-SO",
+"femme": "so-SO-UbaxNeural",
+"homme": "so-SO-MuuseNeural",
+"cherche": "somali so-so somali (somalia)"
+},
+{
+"nom": "soundanais",
+"code": "su-ID",
+"femme": "su-ID-TutiNeural",
+"homme": "su-ID-JajangNeural",
+"cherche": "soundanais su-id sundanese (indonesia)"
+},
+{
+"nom": "suédois",
+"code": "sv-SE",
+"femme": "sv-SE-SofieNeural",
+"homme": "sv-SE-MattiasNeural",
+"cherche": "suedois sv-se swedish (sweden)"
+},
+{
+"nom": "swahili (kenya)",
+"code": "sw-KE",
+"femme": "sw-KE-ZuriNeural",
+"homme": "sw-KE-RafikiNeural",
+"cherche": "swahili (kenya) sw-ke swahili (kenya)"
+},
+{
+"nom": "swahili (tanzanie)",
+"code": "sw-TZ",
+"femme": "sw-TZ-RehemaNeural",
+"homme": "sw-TZ-DaudiNeural",
+"cherche": "swahili (tanzanie) sw-tz swahili (tanzania)"
+},
+{
+"nom": "tamoul (inde)",
+"code": "ta-IN",
+"femme": "ta-IN-PallaviNeural",
+"homme": "ta-IN-ValluvarNeural",
+"cherche": "tamoul (inde) ta-in tamil (india)"
+},
+{
+"nom": "tamoul (malaisie)",
+"code": "ta-MY",
+"femme": "ta-MY-KaniNeural",
+"homme": "ta-MY-SuryaNeural",
+"cherche": "tamoul (malaisie) ta-my tamil (malaysia)"
+},
+{
+"nom": "tamoul (singapour)",
+"code": "ta-SG",
+"femme": "ta-SG-VenbaNeural",
+"homme": "ta-SG-AnbuNeural",
+"cherche": "tamoul (singapour) ta-sg tamil (singapore)"
+},
+{
+"nom": "tamoul (sri lanka)",
+"code": "ta-LK",
+"femme": "ta-LK-SaranyaNeural",
+"homme": "ta-LK-KumarNeural",
+"cherche": "tamoul (sri lanka) ta-lk tamil (sri lanka)"
+},
+{
+"nom": "tchèque",
+"code": "cs-CZ",
+"femme": "cs-CZ-VlastaNeural",
+"homme": "cs-CZ-AntoninNeural",
+"cherche": "tcheque cs-cz czech (czech)"
+},
+{
+"nom": "télougou",
+"code": "te-IN",
+"femme": "te-IN-ShrutiNeural",
+"homme": "te-IN-MohanNeural",
+"cherche": "telougou te-in telugu (india)"
+},
+{
+"nom": "thaï",
+"code": "th-TH",
+"femme": "th-TH-PremwadeeNeural",
+"homme": "th-TH-NiwatNeural",
+"cherche": "thai th-th thai (thailand)"
+},
+{
+"nom": "turc",
+"code": "tr-TR",
+"femme": "tr-TR-EmelNeural",
+"homme": "tr-TR-AhmetNeural",
+"cherche": "turc tr-tr turkish (turkey)"
+},
+{
+"nom": "ukrainien",
+"code": "uk-UA",
+"femme": "uk-UA-PolinaNeural",
+"homme": "uk-UA-OstapNeural",
+"cherche": "ukrainien uk-ua ukrainian (ukraine)"
+},
+{
+"nom": "vietnamien",
+"code": "vi-VN",
+"femme": "vi-VN-HoaiMyNeural",
+"homme": "vi-VN-NamMinhNeural",
+"cherche": "vietnamien vi-vn vietnamese (vietnam)"
+},
+{
+"nom": "zoulou",
+"code": "zu-ZA",
+"femme": "zu-ZA-ThandoNeural",
+"homme": "zu-ZA-ThembaNeural",
+"cherche": "zoulou zu-za zulu (south africa)"
+}
+]

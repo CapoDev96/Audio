@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>audio</title>
+<style>
+@font-face{font-family:"Jacquard 24";src:url(__JACQUARD__) format("woff2");font-display:block}
+@font-face{font-family:"Archivo";src:url(__ARCHIVO__) format("woff2");font-weight:100 900;font-stretch:62% 125%;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Archivo";src:url(__ARCHIVO_EXT__) format("woff2");font-weight:100 900;font-stretch:62% 125%;
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --vide:#050505; --ecru:#E8E0D3; --cendre:#8A847B; --sang:#3A0D0C; --braise:#C4161C;
+  --filet:rgba(232,224,211,.16);
+  --coup:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:flex;flex-direction:column;gap:clamp(10px,2.2vh,20px);
+  padding:clamp(14px,3.6vw,34px);
+  overflow-x:hidden;overflow-y:auto;
+  background:
+    radial-gradient(130% 70% at 50% 115%, rgba(58,13,12,.75), transparent 62%),
+    radial-gradient(140% 120% at 50% 40%, transparent 55%, rgba(0,0,0,.7)),
+    var(--vide);
+  color:var(--ecru);
+  font:400 15px/1.5 "Archivo","Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  user-select:none;
+}
+/* animated grain, about 24 frames per second */
+body::after{
+  content:"";position:fixed;inset:-60%;pointer-events:none;z-index:50;opacity:.075;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .25s steps(6) infinite;
+}
+@keyframes grain{
+  0%{transform:translate(0,0)}20%{transform:translate(-7%,4%)}40%{transform:translate(5%,-6%)}
+  60%{transform:translate(-3%,8%)}80%{transform:translate(8%,2%)}100%{transform:translate(-5%,-4%)}
+}
+
+/* Stacking: the entrance animations (transform + fill-mode both) make each block its own
+   stacking context, painted in page order. The blocks that open a popover are lifted above
+   the ones that come after them: header corner (10) > settings (5) > text, player, footer.
+   Only the grain (50) and the flash (60) stay above the popovers. */
+
+/* ---------- header ---------- */
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex:none}
+h1{
+  margin:0;font:400 clamp(58px,13vw,136px)/.72 "Jacquard 24",serif;letter-spacing:.005em;
+  text-shadow:0 0 38px rgba(196,22,28,.28);
+  animation:entree .7s var(--coup) both;
+}
+.corner{
+  position:relative;z-index:10;align-self:stretch;
+  display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px;
+  animation:entree .7s .08s var(--coup) both;
+}
+.meta{
+  text-align:right;color:var(--cendre);font-size:12px;line-height:1.45;font-stretch:62%;
+  letter-spacing:.14em;font-variant-numeric:tabular-nums;padding-bottom:4px;
+}
+.meta b{color:var(--ecru);font-weight:500}
+@keyframes entree{from{opacity:0;transform:translateY(14px)}}
+
+/* interface language: a quiet word in the corner, a list underneath */
+.interface{position:relative}
+#ui-lang{
+  display:inline-flex;align-items:center;gap:8px;min-height:26px;padding:3px 0 4px;
+  background:none;border:0;border-bottom:1px solid var(--filet);border-radius:0;cursor:pointer;
+  color:var(--cendre);font:500 11px/1 "Archivo","Segoe UI",sans-serif;font-stretch:62%;letter-spacing:.18em;
+  text-transform:lowercase;transition:color .2s,border-color .2s;
+}
+#ui-lang svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1;flex:none}
+#ui-lang::after{
+  content:"";width:5px;height:5px;margin:-3px 1px 0 1px;flex:none;
+  border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);
+  transition:transform .2s var(--coup);
+}
+#ui-lang[aria-expanded=true]::after{transform:translateY(3px) rotate(225deg)}
+#ui-lang:hover,#ui-lang:focus-visible,#ui-lang[aria-expanded=true]{outline:none;color:var(--ecru);border-bottom-color:var(--braise)}
+#ui-lang:focus-visible{box-shadow:0 1px 0 var(--braise),0 6px 16px -8px rgba(196,22,28,.7)}
+
+#fil{display:block;width:100%;height:clamp(26px,7vh,62px);flex:none}
+
+/* ---------- settings ---------- */
+.settings{
+  position:relative;z-index:5;
+  display:grid;grid-template-columns:minmax(210px,1fr) auto minmax(150px,220px);
+  gap:14px 26px;align-items:end;flex:none;
+  animation:entree .7s .14s var(--coup) both;
+}
+label,.label{
+  display:block;margin-bottom:7px;color:var(--cendre);font-size:11px;font-stretch:62%;
+  letter-spacing:.18em;font-weight:500;
+}
+#speed-value{color:var(--ecru);letter-spacing:.06em;font-stretch:100%;margin-left:6px;font-variant-numeric:tabular-nums}
+
+input[type=text],textarea{
+  width:100%;background:rgba(232,224,211,.035);color:var(--ecru);
+  border:1px solid var(--filet);border-radius:2px;outline:none;
+  font:inherit;padding:10px 12px;transition:border-color .25s,box-shadow .25s;user-select:text;
+}
+input[type=text]::placeholder,textarea::placeholder{color:#5d5852}
+input[type=text]:focus,textarea:focus{
+  border-color:rgba(196,22,28,.85);
+  box-shadow:0 0 0 1px rgba(196,22,28,.3),0 0 26px rgba(196,22,28,.16);
+}
+
+/* voice language: field + filtered list */
+.combo{position:relative}
+.combo input{padding-right:34px}
+.combo::after{
+  content:"";position:absolute;right:13px;bottom:17px;width:7px;height:7px;pointer-events:none;
+  border-right:1px solid var(--cendre);border-bottom:1px solid var(--cendre);transform:rotate(45deg);
+}
+
+/* popovers: fully opaque, above every block of the page */
+.pop{
+  position:absolute;z-index:20;margin:0;padding:4px 0;list-style:none;overflow:auto;
+  background:#0a0909;border:1px solid var(--filet);box-shadow:0 18px 50px rgba(0,0,0,.8);
+}
+.pop[hidden]{display:none}
+.pop:focus{outline:none}
+.pop li{
+  display:flex;justify-content:space-between;gap:12px;padding:7px 12px;cursor:pointer;
+  color:#cfc8bb;white-space:nowrap;
+}
+.pop li>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.pop li .code{flex:none;color:var(--cendre);font-size:11px;font-stretch:62%;letter-spacing:.1em}
+.pop li.active{background:rgba(232,224,211,.07);color:var(--ecru);box-shadow:inset 2px 0 0 var(--braise)}
+.pop li.empty{color:var(--cendre);cursor:default}
+.pop mark{background:none;color:var(--ecru);text-decoration:underline 1px var(--braise);text-underline-offset:3px}
+#voice-list{left:0;right:0;top:calc(100% + 4px);max-height:min(300px,46vh)}
+#ui-langs{
+  right:0;top:calc(100% + 6px);min-width:190px;max-height:min(360px,calc(100vh - 64px));
+  font-size:13px;text-transform:lowercase;
+}
+#ui-langs li{gap:20px}
+#ui-langs li[aria-selected=true]{color:var(--ecru)}
+#ui-langs li[aria-selected=true] .code{color:var(--braise)}
+
+/* voice: female / male */
+.toggle{display:flex;border:1px solid var(--filet);border-radius:2px;height:44px}
+.toggle button{
+  flex:1;min-width:78px;background:none;border:0;color:var(--cendre);font:inherit;cursor:pointer;
+  padding:0 16px;position:relative;transition:color .2s;
+}
+.toggle button+button{border-left:1px solid var(--filet)}
+.toggle button[aria-pressed=true]{color:var(--ecru);background:rgba(232,224,211,.06)}
+.toggle button[aria-pressed=true]::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:7px;height:1px;background:var(--braise);
+  box-shadow:0 0 10px var(--braise);
+}
+.toggle button:disabled{opacity:.3;cursor:not-allowed}
+.toggle button:focus-visible{outline:1px solid var(--braise);outline-offset:-3px}
+
+/* speed */
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:1px;background:linear-gradient(90deg,var(--filet),var(--ecru) 50%,var(--filet))}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:11px;height:11px;margin-top:-5px;background:var(--ecru);border-radius:0;
+  transform:rotate(45deg);transition:box-shadow .2s;
+}
+input[type=range]:focus{outline:none}
+input[type=range]:focus::-webkit-slider-thumb,input[type=range]:hover::-webkit-slider-thumb{
+  box-shadow:0 0 0 3px rgba(196,22,28,.35),0 0 14px var(--braise);
+}
+
+/* ---------- text ---------- */
+.writing{flex:1 1 auto;min-height:118px;display:flex;flex-direction:column;animation:entree .7s .2s var(--coup) both}
+.writing label{display:flex;justify-content:space-between;gap:12px}
+#count{letter-spacing:.08em;font-variant-numeric:tabular-nums}
+textarea{flex:1 1 auto;min-height:64px;resize:none;font-size:16px;line-height:1.55;padding:12px 14px}
+
+/* ---------- player ---------- */
+.player{
+  display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;flex:none;
+  padding:9px 12px;border:1px solid var(--filet);background:rgba(58,13,12,.25);
+  animation:accroc .22s steps(5) both;
+}
+.player[hidden]{display:none}
+@keyframes accroc{0%{opacity:0;transform:translateX(-6px)}100%{opacity:1}}
+.round{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--ecru);background:none;color:var(--ecru);
+  cursor:pointer;display:grid;place-items:center;transition:box-shadow .2s;
+}
+.round:hover,.round:focus-visible{outline:none;box-shadow:0 0 0 1px var(--braise),0 0 16px rgba(196,22,28,.55)}
+.round svg{width:12px;height:12px;fill:currentColor}
+.track{position:relative;height:22px;cursor:pointer;min-width:0}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--filet)}
+.track i{position:absolute;left:0;top:50%;height:1px;width:0;background:var(--ecru)}
+.track i::after{
+  content:"";position:absolute;right:-3px;top:-3px;width:7px;height:7px;background:var(--braise);
+  border-radius:50%;box-shadow:0 0 10px var(--braise);
+}
+.time{font-size:12px;color:var(--cendre);font-variant-numeric:tabular-nums;font-stretch:62%;letter-spacing:.1em}
+.link{
+  background:none;border:0;color:var(--cendre);font:inherit;font-size:12px;cursor:pointer;padding:4px 0;
+  text-decoration:underline 1px var(--filet);text-underline-offset:4px;white-space:nowrap;
+}
+.link:hover,.link:focus-visible{outline:none;color:var(--ecru);text-decoration-color:var(--braise)}
+#spectrum{grid-column:1/-1;display:block;width:100%;height:clamp(40px,9vh,78px)}
+@media (max-height:560px){#spectrum{height:34px}}
+.path{grid-column:1/-1;margin:-4px 0 0;font-size:12px;color:var(--cendre);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- footer ---------- */
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex:none;flex-wrap:wrap}
+#status{color:var(--cendre);font-size:13px;min-width:0;flex:1 1 180px}
+#status.error{color:#e2585e}
+#status.good{color:var(--ecru)}
+.actions{display:flex;align-items:center;gap:14px;margin-left:auto}
+kbd{font:inherit;font-size:11px;color:var(--cendre);font-stretch:62%;letter-spacing:.14em;white-space:nowrap}
+#create{
+  position:relative;border:0;border-radius:2px;background:var(--ecru);color:var(--vide);cursor:pointer;
+  font:700 15px/1 "Archivo",sans-serif;font-stretch:125%;letter-spacing:.03em;padding:16px 28px;
+  transition:box-shadow .3s var(--coup),transform .15s;
+}
+#create:hover,#create:focus-visible{outline:none;box-shadow:0 0 0 1px var(--braise),0 0 34px rgba(196,22,28,.6)}
+#create:active{transform:translateY(1px)}
+#create:disabled{cursor:progress;background:#a69f94;box-shadow:0 0 34px rgba(196,22,28,.45)}
+#create:disabled span{animation:clignote .9s steps(2) infinite}
+#video{
+  border:1px solid rgba(232,224,211,.55);border-radius:2px;background:none;color:var(--ecru);cursor:pointer;
+  font:600 15px/1 "Archivo",sans-serif;font-stretch:112%;letter-spacing:.03em;padding:15px 20px;
+  transition:box-shadow .3s var(--coup),border-color .3s;
+}
+#video small{font-weight:400;color:var(--cendre);font-stretch:62%;letter-spacing:.12em;margin-left:6px}
+#video:hover,#video:focus-visible{outline:none;border-color:var(--ecru);box-shadow:0 0 0 1px var(--braise),0 0 28px rgba(196,22,28,.45)}
+#video:disabled{cursor:progress;opacity:.5}
+#video.busy{opacity:1}
+#video.busy span{animation:clignote .9s steps(2) infinite}
+@keyframes clignote{50%{opacity:.45}}
+
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
+#flash.go{animation:flash .35s ease-out}
+@keyframes flash{0%{opacity:.22}100%{opacity:0}}
+
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:rgba(232,224,211,.15)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- small windows ---------- */
+@media (max-width:680px){
+  .settings{grid-template-columns:1fr 1fr}
+  .settings .voice-language{grid-column:1/-1}
+}
+@media (max-width:440px){
+  .settings{grid-template-columns:1fr 1fr;gap:10px 14px}
+  .toggle button{min-width:0;padding:0 8px}
+  .meta,kbd,#video small{display:none}
+  .actions{width:100%}
+  #create,#video{flex:1 1 0;padding-left:10px;padding-right:10px}
+  #status{flex-basis:100%}
+}
+@media (max-height:600px){
+  h1{font-size:clamp(46px,9vw,76px)}
+  #fil{height:22px}
+  body{gap:10px}
+}
+@media (max-height:500px){
+  #fil{display:none}
+  h1{font-size:42px}
+  .meta{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  body::after{animation:none}
+  *{animation-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>audio</h1>
+  <div class="corner">
+    <div class="interface" id="interface">
+      <button type="button" id="ui-lang" aria-haspopup="listbox" aria-expanded="false" aria-controls="ui-langs">
+        <svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="5.2"/><ellipse cx="6" cy="6" rx="2.3" ry="5.2"/><path d="M.8 6h10.4"/></svg>
+        <span id="ui-lang-name">english</span>
+      </button>
+      <ul id="ui-langs" class="pop" role="listbox" tabindex="-1" hidden></ul>
+    </div>
+    <div class="meta"><span data-i18n="meta.tagline">text → mp3</span><br><span id="meta-count"></span></div>
+  </div>
+</header>
+
+<canvas id="fil" aria-hidden="true"></canvas>
+
+<section class="settings">
+  <div class="voice-language">
+    <label for="voice-language" data-i18n="voice_language.label">language</label>
+    <div class="combo">
+      <input id="voice-language" type="text" role="combobox" aria-expanded="false" aria-controls="voice-list"
+             aria-autocomplete="list" autocomplete="off" spellcheck="false"
+             data-i18n-placeholder="voice_language.placeholder" placeholder="type to search…">
+      <ul id="voice-list" class="pop" role="listbox" hidden></ul>
+    </div>
+  </div>
+  <div>
+    <div class="label" id="voice-label" data-i18n="voice.label">voice</div>
+    <div class="toggle" role="group" aria-labelledby="voice-label">
+      <button type="button" id="female" aria-pressed="true" data-i18n="voice.female">female</button>
+      <button type="button" id="male" aria-pressed="false" data-i18n="voice.male">male</button>
+    </div>
+  </div>
+  <div>
+    <label for="speed" class="label"><span data-i18n="speed.label">speed</span><span id="speed-value"></span></label>
+    <input id="speed" type="range" min="-50" max="50" step="5" value="0" data-i18n-title="speed.title">
+  </div>
+</section>
+
+<div class="writing">
+  <label for="text"><span data-i18n="text.label">text</span><span id="count"></span></label>
+  <textarea id="text" data-i18n-placeholder="text.placeholder" placeholder="write or paste your text here…" spellcheck="true"></textarea>
+</div>
+
+<div class="player" id="player" hidden>
+  <canvas id="spectrum" aria-hidden="true"></canvas>
+  <button class="round" id="play" aria-label="play">
+    <svg viewBox="0 0 12 12"><path d="M2 1l9 5-9 5z"/></svg>
+  </button>
+  <div class="track" id="track" role="slider" data-i18n-aria="player.position" aria-label="position" tabindex="0"><i id="progress"></i></div>
+  <span class="time" id="time">0:00 / 0:00</span>
+  <span><button class="link" id="watch" hidden data-i18n="player.watch">watch the video</button>&nbsp;&nbsp;<button class="link" id="folder" data-i18n="player.folder">show in folder</button></span>
+  <p class="path" id="path"></p>
+</div>
+
+<footer>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="actions">
+    <kbd data-i18n="hint.keys" data-i18n-title="hint.keys.title" title="ctrl + shift + enter: mp4">ctrl + enter</kbd>
+    <button id="video" data-i18n-title="button.mp4.title"><span data-i18n="button.mp4">mp4</span><small data-i18n="button.mp4.sub">text that follows</small></button>
+    <button id="create"><span data-i18n="button.mp3">create the mp3</span></button>
+  </div>
+</footer>
+
+<div id="flash"></div>
+<audio id="sound" preload="auto"></audio>
+
+<script>
+const LANGUAGES = __LANGUES__;   // voices: {nom (French name), code, femme, homme, cherche (search terms)}
+const I18N = __I18N__;           // interface texts: {code: {key: text}}, en is the reference
+const SETTINGS = __SETTINGS__;   // settings.json as read when the window opened
+
+const $ = s => document.querySelector(s);
+const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+
+/* ---------- interface language ---------- */
+const UI_NAMES = {en: 'English', fr: 'Français', nl: 'Nederlands', de: 'Deutsch', es: 'Español',
+                  it: 'Italiano', pt: 'Português', pl: 'Polski', uk: 'Українська', nb: 'Norsk'};
+// first voice for someone who has never chosen one, by interface language
+const DEFAULT_VOICE = {en: 'en-US', fr: 'fr-FR', nl: 'nl-NL', de: 'de-DE', es: 'es-ES',
+                       it: 'it-IT', pt: 'pt-PT', pl: 'pl-PL', uk: 'uk-UA', nb: 'nb-NO'};
+const UI_CODES = Object.keys(I18N);
+let uiLang = UI_CODES.includes(SETTINGS.ui_language) ? SETTINGS.ui_language
+           : UI_CODES.includes('en') ? 'en' : (UI_CODES[0] || 'en');
+
+const intlCache = new Map();
+function intl(kind, locale, options) {
+  const k = kind + '|' + locale + '|' + JSON.stringify(options || {});
+  if (!intlCache.has(k)) {
+    let v = null;
+    try { v = new Intl[kind](locale, options); } catch (e) {
+      try { v = new Intl[kind]('en', options); } catch (e2) {}
+    }
+    intlCache.set(k, v);
+  }
+  return intlCache.get(k);
+}
+function uiLangName(code) {
+  if (UI_NAMES[code]) return UI_NAMES[code];
+  const d = intl('DisplayNames', code, {type: 'language', fallback: 'none'});
+  return (d && d.of(code)) || code;
+}
+function pick(dict, key, n, locale) {
+  if (!dict) return undefined;
+  if (n !== undefined && dict[key + '.other'] !== undefined) {
+    const rules = intl('PluralRules', locale);
+    const form = rules ? rules.select(n) : 'other';
+    return dict[key + '.' + form] !== undefined ? dict[key + '.' + form] : dict[key + '.other'];
+  }
+  return dict[key];
+}
+function template(key, vars) {
+  const n = typeof vars.n === 'number' ? vars.n : undefined;
+  let s = pick(I18N[uiLang], key, n, uiLang);
+  if (s === undefined) s = pick(I18N.en, key, n, 'en');
+  return s === undefined ? key : String(s);
+}
+function formatValue(v) {
+  if (typeof v !== 'number') return String(v);
+  const f = intl('NumberFormat', uiLang);
+  return f ? f.format(v) : String(v);
+}
+/** The text of `key` in the interface language; {name} placeholders are filled from `vars`.
+    Plural forms are the keys "<key>.one", "<key>.few", "<key>.other"..., chosen by vars.n. */
+function t(key, vars = {}) {
+  return template(key, vars).replace(/\{(\w+)\}/g, (m, k) => k in vars ? formatValue(vars[k]) : m);
+}
+/** Same as t(), as HTML, with the values in bold. */
+function tHtml(key, vars = {}) {
+  return template(key, vars).split(/(\{\w+\})/).map(part => {
+    const m = part.match(/^\{(\w+)\}$/);
+    return m && m[1] in vars ? '<b>' + esc(formatValue(vars[m[1]])) + '</b>' : esc(part);
+  }).join('');
+}
+const hasText = key => [I18N[uiLang], I18N.en].some(d => d && d[key] !== undefined);
+
+function translatePage() {
+  document.documentElement.lang = uiLang;
+  for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
+  for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
+  for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
+  for (const el of document.querySelectorAll('[data-i18n-aria]')) el.setAttribute('aria-label', t(el.dataset.i18nAria));
+  $('#meta-count').innerHTML = tHtml('meta.languages', {n: LANGUAGES.length});
+}
+
+/* ---------- voice language names, in the interface language ---------- */
+const BASE_COUNT = {};
+for (const l of LANGUAGES) { const b = l.code.split('-')[0]; BASE_COUNT[b] = (BASE_COUNT[b] || 0) + 1; }
+/** Name of a voice language in `locale`: "german (austria)", "norsk bokmål"... The French list
+    is written by hand (ui/langues.json); the others come from the browser (Intl.DisplayNames). */
+function nameIn(locale, e) {
+  if (fold(locale).split('-')[0] === 'fr') return e.nom;
+  try {
+    const parts = e.code.split('-'), base = parts[0];
+    const languages = intl('DisplayNames', locale, {type: 'language', languageDisplay: 'standard', fallback: 'none'});
+    const name = languages && languages.of(e.code === 'zh-HK' ? 'yue' : base);   // zh-HK voices speak Cantonese
+    if (!name) return e.nom;
+    let detail = '';
+    if (parts.length === 3 && parts[1].length === 4) {          // iu-Latn-CA: the script tells them apart
+      const scripts = intl('DisplayNames', locale, {type: 'script', fallback: 'none'});
+      detail = (scripts && scripts.of(parts[1])) || parts[1];
+    } else if (parts.length === 3) {                            // zh-CN-liaoning: a regional variant
+      detail = parts[2];
+    } else if (BASE_COUNT[base] > 1) {                          // de-AT: the country tells them apart
+      const regions = intl('DisplayNames', locale, {type: 'region', style: 'short', fallback: 'none'});
+      detail = (regions && regions.of(parts[parts.length - 1])) || parts[parts.length - 1];
+    }
+    return (detail ? `${name} (${detail})` : name).toLocaleLowerCase(locale);
+  } catch (err) {
+    return e.nom;
+  }
+}
+const SPLIT = /[\s()\-,.]+/;
+let NAMES = new Map(), ORDERED = LANGUAGES.slice();
+function buildNames() {
+  NAMES = new Map();
+  for (const e of LANGUAGES) {
+    const display = nameIn(uiLang, e), key = fold(display);
+    // search terms: English name, native name, French name and terms, code
+    const others = [nameIn('en', e), nameIn(e.code, e), e.nom, e.cherche, e.code].map(fold).join(' ');
+    NAMES.set(e, {display, key, words: key.split(SPLIT), others, otherWords: others.split(SPLIT)});
+  }
+  const collator = intl('Collator', uiLang);
+  ORDERED = LANGUAGES.slice().sort((a, b) => collator
+    ? collator.compare(NAMES.get(a).display, NAMES.get(b).display)
+    : NAMES.get(a).key.localeCompare(NAMES.get(b).key));
+}
+const displayName = e => NAMES.get(e).display;
+
+/* ---------- state ---------- */
+const field = $('#voice-language'), list = $('#voice-list'), text = $('#text');
+const bFemale = $('#female'), bMale = $('#male'), speed = $('#speed');
+const statusEl = $('#status'), bCreate = $('#create'), bVideo = $('#video');
+buildNames();
+function defaultVoice() {
+  const nav = navigator.language || '';
+  return LANGUAGES.find(l => l.code === nav && l.code.split('-')[0] === uiLang)
+      || LANGUAGES.find(l => l.code === DEFAULT_VOICE[uiLang])
+      || LANGUAGES.find(l => l.code.split('-')[0] === uiLang)
+      || LANGUAGES.find(l => l.code === 'en-US') || LANGUAGES[0];
+}
+let choice = LANGUAGES.find(l => l.code === SETTINGS.voice_language) || defaultVoice();
+let gender = SETTINGS.voice_gender === 'male' ? 'male' : 'female';
+if (typeof SETTINGS.speed === 'number') speed.value = SETTINGS.speed;
+let matches = [], active = 0, working = false, lastPath = null;
+const voiceOf = (e, g) => g === 'female' ? e.femme : e.homme;
+
+/* ---------- python api ---------- */
+const ready = new Promise(r => {
+  if (window.pywebview && window.pywebview.api) r();
+  else window.addEventListener('pywebviewready', r, {once: true});
+});
+async function api(name, ...args) { await ready; return window.pywebview.api[name](...args); }
+
+/* ---------- voice language: field + filtered list ---------- */
+function search(q) {
+  q = fold(q.trim());
+  if (!q) return ORDERED.slice();
+  const tokens = q.split(/\s+/);
+  const tiers = [[], [], [], []];
+  for (const e of ORDERED) {
+    const n = NAMES.get(e);
+    if (n.key.startsWith(q)) tiers[0].push(e);
+    else if (n.words.some(w => w.startsWith(q))) tiers[1].push(e);
+    else if (n.otherWords.some(w => w.startsWith(q))
+             || (tokens.length > 1 && tokens.every(tk => n.words.some(w => w.startsWith(tk)) || n.otherWords.some(w => w.startsWith(tk)))))
+      tiers[2].push(e);
+    else if (n.key.includes(q) || n.others.includes(q)) tiers[3].push(e);
+  }
+  return tiers.flat();
+}
+function highlight(name, q) {
+  q = fold(q.trim());
+  const i = q ? fold(name).indexOf(q) : -1;
+  if (i < 0) return esc(name);
+  return esc(name.slice(0, i)) + '<mark>' + esc(name.slice(i, i + q.length)) + '</mark>' + esc(name.slice(i + q.length));
+}
+function render(q) {
+  matches = search(q);
+  active = q ? 0 : Math.max(0, matches.indexOf(choice));
+  list.innerHTML = matches.length
+    ? matches.map((l, i) => `<li role="option" id="o${i}" data-i="${i}"><span>${highlight(displayName(l), q)}</span><span class="code">${esc(l.code)}</span></li>`).join('')
+    : `<li class="empty">${esc(t('voice_language.none'))}</li>`;
+  openList(true);
+  mark();
+}
+function mark() {
+  list.querySelectorAll('li.active').forEach(li => li.classList.remove('active'));
+  const li = list.querySelector(`#o${active}`);
+  if (li) { li.classList.add('active'); li.scrollIntoView({block: 'nearest'}); field.setAttribute('aria-activedescendant', li.id); }
+}
+function openList(o) { list.hidden = !o; field.setAttribute('aria-expanded', o); }
+function pickVoiceLanguage(l, toText) {
+  if (l) choice = l;
+  field.value = displayName(choice);
+  openList(false);
+  updateVoice();
+  save();
+  if (toText) text.focus();
+}
+const typedOrNull = () => field.value === displayName(choice) ? null : matches[active];
+function updateVoice() {
+  bFemale.disabled = !choice.femme;
+  bMale.disabled = !choice.homme;
+  if (!voiceOf(choice, gender)) gender = choice.femme ? 'female' : 'male';
+  bFemale.setAttribute('aria-pressed', gender === 'female');
+  bMale.setAttribute('aria-pressed', gender === 'male');
+}
+field.addEventListener('focus', () => { field.select(); render(''); });
+field.addEventListener('input', () => render(field.value));
+field.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    if (list.hidden) return render(field.value === displayName(choice) ? '' : field.value);
+    active = (active + (e.key === 'ArrowDown' ? 1 : -1) + matches.length) % Math.max(matches.length, 1);
+    mark();
+  } else if (e.key === 'Enter') {
+    e.preventDefault();
+    if (e.ctrlKey) return start(e.shiftKey ? 'mp4' : 'mp3');
+    pickVoiceLanguage(matches[active], true);
+  } else if (e.key === 'Escape') {
+    pickVoiceLanguage(null);
+    field.select();
+  } else if (e.key === 'Tab' && !list.hidden) {
+    pickVoiceLanguage(typedOrNull());
+  }
+});
+field.addEventListener('blur', () => setTimeout(() => {
+  if (document.activeElement === field) return;
+  if (!list.hidden) pickVoiceLanguage(field.value === displayName(choice) ? null : matches[0]);
+}, 120));
+list.addEventListener('mousedown', e => {
+  e.preventDefault();
+  const li = e.target.closest('li[data-i]');
+  if (li) pickVoiceLanguage(matches[+li.dataset.i], true);
+});
+list.addEventListener('mousemove', e => {
+  const li = e.target.closest('li[data-i]');
+  if (li && +li.dataset.i !== active) { active = +li.dataset.i; mark(); }
+});
+
+/* ---------- voice and speed ---------- */
+bFemale.onclick = () => { gender = 'female'; updateVoice(); save(); };
+bMale.onclick = () => { gender = 'male'; updateVoice(); save(); };
+function updateSpeed() {
+  const v = +speed.value;
+  $('#speed-value').textContent = v === 0 ? t('speed.normal') : t('speed.value', {value: (v > 0 ? '+' : '−') + formatValue(Math.abs(v))});
+}
+speed.addEventListener('input', updateSpeed);
+speed.addEventListener('change', save);
+speed.addEventListener('dblclick', () => { speed.value = 0; updateSpeed(); save(); });
+
+/* ---------- text ---------- */
+function count() { $('#count').textContent = t('text.count', {n: text.value.length}); }
+text.addEventListener('input', count);
+document.addEventListener('keydown', e => { if (e.ctrlKey && e.key === 'Enter') { e.preventDefault(); start(e.shiftKey ? 'mp4' : 'mp3'); } });
+
+/* ---------- settings kept from one session to the next ---------- */
+let saveTimer;
+function save() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => api('save_settings', {
+    ui_language: uiLang, voice_language: choice.code, voice_gender: gender, speed: +speed.value,
+  }), 300);
+}
+
+/* ---------- status line: kept as a function, so that it follows the interface language ---------- */
+let statusText = () => t('status.ready'), statusClass = '';
+function say(textFn, cls) { statusText = textFn; statusClass = cls || ''; showStatus(); }
+function showStatus() { statusEl.textContent = statusText(); statusEl.className = statusClass; }
+function errorText(r) {
+  const key = 'error.' + r.error;
+  return hasText(key) ? t(key, {detail: r.detail || ''}) : t('error.generic', {detail: r.detail || r.error});
+}
+
+/* ---------- creation ---------- */
+let busyButton = bCreate, busyLabel = null;   // busyLabel: [key, vars] while working
+function showBusy() { if (working && busyLabel) busyButton.firstElementChild.textContent = t(...busyLabel); }
+function setBusy(key, vars) { busyLabel = [key, vars || {}]; showBusy(); }
+window.onProgress = (step, part) => {
+  if (!working) return;
+  if (step === 'voice') { setBusy('progress.voice'); return; }
+  setBusy('progress.video', {n: Math.round(part * 100)});
+  wire.mode = 'work';
+};
+async function start(format) {
+  if (working) return;
+  if (!text.value.trim()) { say(() => t('status.no_text'), 'error'); text.focus(); return; }
+  if (!list.hidden) pickVoiceLanguage(typedOrNull());
+  working = true;
+  busyButton = format === 'mp4' ? bVideo : bCreate;
+  bCreate.disabled = bVideo.disabled = true;
+  busyButton.classList.add('busy');
+  setBusy('progress.creating');
+  const voiceLanguage = choice, voiceGender = gender;
+  say(() => t('status.working', {format, voice: t('voice.' + voiceGender), language: displayName(voiceLanguage)}));
+  wire.mode = 'work';
+  try {
+    const r = await api('create', text.value, voiceOf(choice, gender), +speed.value, format,
+                        displayName(choice), t(format === 'mp4' ? 'dialog.mp4' : 'dialog.mp3'));
+    if (r.cancelled) { say(() => t('status.cancelled')); return; }
+    if (!r.ok) { say(() => errorText(r), 'error'); return; }
+    lastPath = r.path;
+    $('#path').textContent = r.path;
+    $('#player').hidden = false;
+    $('#watch').hidden = !r.video;
+    const flash = $('#flash'); flash.classList.remove('go'); void flash.offsetWidth; flash.classList.add('go');
+    say(() => t((r.video ? 'status.done_mp4' : 'status.done_mp3') + (r.engine === 'offline' ? '_offline' : ''), {name: r.name}), 'good');
+    sound.src = 'data:audio/mpeg;base64,' + r.audio;
+    if (r.video) api('open_file', r.path); else sound.play().catch(() => {});
+  } catch (e) {
+    say(() => t('error.generic', {detail: e && e.message ? e.message : e}), 'error');
+  } finally {
+    working = false;
+    busyLabel = null;
+    bCreate.disabled = bVideo.disabled = false;
+    busyButton.classList.remove('busy');
+    bCreate.firstElementChild.textContent = t('button.mp3');
+    bVideo.firstElementChild.textContent = t('button.mp4');
+    if (wire.mode === 'work') wire.mode = 'calm';
+  }
+}
+bCreate.onclick = () => start('mp3');
+bVideo.onclick = () => start('mp4');
+$('#watch').onclick = () => lastPath && api('open_file', lastPath);
+
+/* ---------- player ---------- */
+const sound = $('#sound'), play = $('#play'), track = $('#track');
+const ICON_PLAY = '<path d="M2 1l9 5-9 5z"/>', ICON_PAUSE = '<path d="M2 1h3v10H2zM7 1h3v10H7z"/>';
+let ctx, analyser, samples, frequencies;
+function connect() {
+  if (ctx) return;
+  try {
+    ctx = new AudioContext();
+    analyser = ctx.createAnalyser();
+    analyser.fftSize = 2048;
+    analyser.smoothingTimeConstant = .72;
+    samples = new Uint8Array(analyser.fftSize);
+    frequencies = new Uint8Array(analyser.frequencyBinCount);
+    ctx.createMediaElementSource(sound).connect(analyser);
+    analyser.connect(ctx.destination);
+  } catch (e) { ctx = null; }
+}
+function showPlayButton() {
+  play.firstElementChild.innerHTML = sound.paused ? ICON_PLAY : ICON_PAUSE;
+  play.setAttribute('aria-label', t(sound.paused ? 'player.play' : 'player.pause'));
+}
+play.onclick = () => { sound.paused ? sound.play() : sound.pause(); };
+sound.addEventListener('play', () => { connect(); ctx && ctx.resume(); showPlayButton(); wire.mode = 'sound'; });
+sound.addEventListener('pause', () => { showPlayButton(); wire.mode = 'calm'; });
+sound.addEventListener('ended', () => { wire.mode = 'calm'; });
+const mmss = s => isFinite(s) ? Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0') : '0:00';
+sound.addEventListener('timeupdate', () => {
+  $('#progress').style.width = (sound.duration ? sound.currentTime / sound.duration * 100 : 0) + '%';
+  $('#time').textContent = mmss(sound.currentTime) + ' / ' + mmss(sound.duration);
+});
+track.addEventListener('pointerdown', e => {
+  const r = track.getBoundingClientRect();
+  if (sound.duration) sound.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * sound.duration;
+});
+track.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') sound.currentTime += 2;
+  if (e.key === 'ArrowLeft') sound.currentTime -= 2;
+  if (e.key === ' ') { e.preventDefault(); play.click(); }
+});
+$('#folder').onclick = () => lastPath && api('show_in_folder', lastPath);
+
+/* ---------- interface language switcher ---------- */
+const uiButton = $('#ui-lang'), uiList = $('#ui-langs'), uiBox = $('#interface');
+let uiActive = 0;
+function showSwitcher() {
+  $('#ui-lang-name').textContent = uiLangName(uiLang);
+  uiButton.setAttribute('aria-label', t('ui.label') + ': ' + uiLangName(uiLang));
+  uiButton.title = t('ui.label');
+  uiList.setAttribute('aria-label', t('ui.label'));
+  uiBox.hidden = UI_CODES.length < 2;
+}
+function renderSwitcher() {
+  uiList.innerHTML = UI_CODES.map((c, i) =>
+    `<li role="option" id="ui-${esc(c)}" data-i="${i}" lang="${esc(c)}" aria-selected="${c === uiLang}">` +
+    `<span>${esc(uiLangName(c))}</span><span class="code">${esc(c)}</span></li>`).join('');
+  markSwitcher();
+}
+function markSwitcher() {
+  uiList.querySelectorAll('li.active').forEach(li => li.classList.remove('active'));
+  const li = uiList.children[uiActive];
+  if (li) { li.classList.add('active'); li.scrollIntoView({block: 'nearest'}); uiList.setAttribute('aria-activedescendant', li.id); }
+}
+function openSwitcher() {
+  uiActive = Math.max(0, UI_CODES.indexOf(uiLang));
+  renderSwitcher();
+  uiList.hidden = false;
+  uiButton.setAttribute('aria-expanded', 'true');
+  uiList.focus();
+  markSwitcher();
+}
+function closeSwitcher(focusButton) {
+  if (uiList.hidden) return;
+  uiList.hidden = true;
+  uiButton.setAttribute('aria-expanded', 'false');
+  if (focusButton) uiButton.focus();
+}
+uiButton.addEventListener('click', () => uiList.hidden ? openSwitcher() : closeSwitcher(true));
+uiButton.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); openSwitcher(); }
+});
+uiList.addEventListener('keydown', e => {
+  const n = UI_CODES.length;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    uiActive = (uiActive + (e.key === 'ArrowDown' ? 1 : -1) + n) % n; markSwitcher();
+  } else if (e.key === 'Home' || e.key === 'End') {
+    e.preventDefault();
+    uiActive = e.key === 'Home' ? 0 : n - 1; markSwitcher();
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    setUiLanguage(UI_CODES[uiActive]); closeSwitcher(true);
+  } else if (e.key === 'Escape') {
+    e.preventDefault(); e.stopPropagation(); closeSwitcher(true);
+  } else if (e.key === 'Tab') {
+    closeSwitcher(false);
+  } else if (e.key.length === 1 && /\S/.test(e.key)) {     // type a letter: jump to the next language with it
+    const k = fold(e.key);
+    for (let s = 1; s <= n; s++) {
+      const i = (uiActive + s) % n;
+      if (fold(uiLangName(UI_CODES[i])).startsWith(k) || UI_CODES[i].startsWith(k)) { uiActive = i; markSwitcher(); break; }
+    }
+  }
+});
+uiList.addEventListener('mousedown', e => e.preventDefault());
+uiList.addEventListener('click', e => {
+  const li = e.target.closest('li[data-i]');
+  if (li) { setUiLanguage(UI_CODES[+li.dataset.i]); closeSwitcher(true); }
+});
+uiList.addEventListener('mousemove', e => {
+  const li = e.target.closest('li[data-i]');
+  if (li && +li.dataset.i !== uiActive) { uiActive = +li.dataset.i; markSwitcher(); }
+});
+uiList.addEventListener('focusout', () => setTimeout(() => {
+  if (!uiBox.contains(document.activeElement)) closeSwitcher(false);
+}, 0));
+document.addEventListener('pointerdown', e => { if (!uiBox.contains(e.target)) closeSwitcher(false); });
+
+/** Applies the interface language everywhere, without reloading: the typed text stays. */
+function applyLanguage() {
+  translatePage();
+  buildNames();
+  if (document.activeElement === field && !list.hidden) render(field.value);
+  else field.value = displayName(choice);
+  updateSpeed();
+  count();
+  showStatus();
+  showPlayButton();
+  showBusy();
+  showSwitcher();
+  if (!uiList.hidden) renderSwitcher();
+}
+function setUiLanguage(code) {
+  if (!I18N[code] || code === uiLang) return;
+  uiLang = code;
+  applyLanguage();
+  save();
+}
+
+/* ---------- spectrum: bars, from low (left) to high (right) frequencies ---------- */
+(function spectrum() {
+  const c = $('#spectrum'), g = c.getContext('2d');
+  let heights = [];
+  function frame() {
+    const dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    if (w && h) {
+      if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+      const step = w < 420 ? 7 : 9, n = Math.floor(w / step);
+      if (heights.length !== n) heights = new Array(n).fill(0);
+      const playing = analyser && !sound.paused;
+      if (playing) analyser.getByteFrequencyData(frequencies);
+      const hz = ctx ? ctx.sampleRate / analyser.fftSize : 23.4;
+      const low = 110, high = 8000;         // the voice lives mostly between these two frequencies
+      for (let i = 0; i < n; i++) {
+        let v = 0;
+        if (playing) {
+          const f0 = low * Math.pow(high / low, i / n), f1 = low * Math.pow(high / low, (i + 1) / n);
+          let a = Math.floor(f0 / hz), b = Math.max(a + 1, Math.floor(f1 / hz)), m = 0;
+          for (let k = a; k < b && k < frequencies.length; k++) m = Math.max(m, frequencies[k]);
+          v = Math.pow(m / 255, 1.6) * (1 + i / n * .8);   // lift the high frequencies a little
+        }
+        heights[i] = v > heights[i] ? v : heights[i] * .88;  // rises fast, falls slowly
+      }
+      for (let i = 0; i < n; i++) {
+        const bh = Math.max(1, Math.min(1, heights[i]) * (h - 3));
+        const x = i * step, y = h - bh;
+        g.fillStyle = 'rgba(232,224,211,' + (.22 + Math.min(1, heights[i]) * .7) + ')';
+        g.fillRect(x, y, step - 3, bh);
+        if (heights[i] > .04) {               // the top of each bar burns like an ember
+          g.shadowColor = '#C4161C'; g.shadowBlur = 10;
+          g.fillStyle = '#C4161C';
+          g.fillRect(x, y - 2, step - 3, 2);
+          g.shadowBlur = 0;
+        }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- the wire: a vibrating line ---------- */
+const wire = {mode: 'calm', amp: 0};
+(function draw() {
+  const c = $('#fil'), g = c.getContext('2d');
+  let time = 0;
+  function frame() {
+    const dpr = devicePixelRatio || 1, w = c.clientWidth, h = c.clientHeight;
+    if (w && h) {
+      if (c.width !== w * dpr || c.height !== h * dpr) { c.width = w * dpr; c.height = h * dpr; }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      g.clearRect(0, 0, w, h);
+      time += 1 / 60;
+      const target = wire.mode === 'work' ? h * .32 : wire.mode === 'sound' ? h * .45 : h * .045;
+      wire.amp += (target - wire.amp) * .06;
+      const alive = wire.mode !== 'calm';
+      if (wire.mode === 'sound' && analyser) analyser.getByteTimeDomainData(samples);
+      g.lineWidth = 1;
+      g.strokeStyle = alive ? 'rgba(232,224,211,.95)' : 'rgba(232,224,211,.55)';
+      g.shadowColor = '#C4161C';
+      g.shadowBlur = alive ? 14 : 4;
+      g.beginPath();
+      const step = 3;
+      for (let x = 0; x <= w; x += step) {
+        const u = x / w, edge = Math.sin(Math.PI * u);  // the wire is held at both ends
+        let y;
+        if (wire.mode === 'sound' && analyser) {
+          const v = (samples[Math.floor(u * (samples.length - 1))] - 128) / 128;
+          y = v * wire.amp * 2.2 * edge;
+        } else {
+          y = (Math.sin(u * 18 + time * 2.1) * .55 + Math.sin(u * 47 - time * 3.7) * .3 + Math.sin(u * 7 + time * .8) * .45) * wire.amp * edge;
+          if (wire.mode === 'work') y += (Math.random() - .5) * wire.amp * .5 * edge;
+        }
+        x ? g.lineTo(x, h / 2 + y) : g.moveTo(x, h / 2 + y);
+      }
+      g.stroke();
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- start ---------- */
+applyLanguage();
+updateVoice();
+text.focus();
+</script>
+</body>
+</html>
