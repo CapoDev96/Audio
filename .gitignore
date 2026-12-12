@@ -1,0 +1,15 @@
+# build output
+Audio.exe
+build/
+dist/
+*.spec
+__pycache__/
+
+# files created by the app
+MP3/
+MP4/
+/settings.json
+/reglages.json
+
+# tests
+_essais/
